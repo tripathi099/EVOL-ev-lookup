@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Range Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/predict.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Electric Range Prediction</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+</nav>
+
+<!-- Main Section -->
+<main class="container">
+    <section>
+        <h2>Predict Electric Range</h2>
+        <p>Use this tool to predict the estimated electric range (miles) based on the trained model.</p>
+    </section>
+
+    <section class="prediction-form">
+        <form action="/predict" method="POST">
+            <label for="county">County:</label>
+            <select id="county" name="county" required>
+                <option value="" disabled selected>Select a county</option>
+                {% for county in counties %}
+                <option value="{{ county }}">{{ county }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="city">City:</label>
+            <select id="city" name="city" required>
+                <option value="" disabled selected>Select a city</option>
+                <!-- Cities will dynamically populate based on county -->
+            </select>
+
+            <label for="model_year">Model Year:</label>
+            <input type="number" id="model_year" name="model_year" placeholder="Enter year (e.g., 2019)" required min="1990" max="2100">
+
+            <label for="ev_type">EV Type:</label>
+            <select id="ev_type" name="ev_type" required>
+                <option value="" disabled selected>Select EV type</option>
+                <option value="Battery Electric Vehicle (BEV)">Battery Electric Vehicle (BEV)</option>
+                <option value="Plug-in Hybrid Electric Vehicle (PHEV)">Plug-in Hybrid Electric Vehicle (PHEV)</option>
+            </select>
+
+            <button type="submit" class="btn">Predict</button>
+        </form>
+    </section>
+
+    <!-- Output Section -->
+    <section class="prediction-result mt-20">
+        <h2>Prediction Result</h2>
+        {% if prediction %}
+        <p>
+            The predicted electric range for
+            <strong>{{ input_data["City"] }}</strong>,
+            <strong>{{ input_data["County"] }}</strong>
+            (<strong>{{ input_data["Electric Vehicle Type"] }}</strong>, <strong>{{ input_data["Model Year"] }}</strong>) is:
+        </p>
+        <h4>{{ prediction }} miles</h4>
+        {% elif error %}
+        <p>Error: {{ error }}</p>
+        {% else %}
+        <p>Fill out the form above to see the prediction.</p>
+        {% endif %}
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup | Created by Shivendra Tripathi</p>
+</footer>
+
+<!-- JavaScript for Dynamic City Dropdown -->
+<script>
+    document.getElementById('county').addEventListener('change', function () {
+        const selectedCounty = this.value;
+
+        fetch(`/get_cities?county=${selectedCounty}`)
+            .then(response => response.json())
+            .then(data => {
+                const cityDropdown = document.getElementById('city');
+                cityDropdown.innerHTML = '<option value="" disabled selected>Select a city</option>';
+                data.cities.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    cityDropdown.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Error fetching cities:', error));
+    });
+</script>
+
+</body>
+</html>

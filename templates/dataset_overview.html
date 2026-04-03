@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Data Analysis - Dataset Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dataset_overview.css') }}">
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Electric Vehicle Data Analysis</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+</nav>
+
+<!-- Main Section -->
+<main class="container">
+    <!-- Dataset Name, Source, and Scope -->
+    <section class="dataset-intro mt-20">
+        <h2>About the Dataset</h2>
+        <p><strong>Dataset Name:</strong> Washington State Electric Vehicle Registrations</p>
+        <p><strong>Source:</strong> <a href="https://catalog.data.gov/dataset/electric-vehicle-population-data" target="_blank">Data.gov - Electric Vehicle Population Data</a></p>
+        <p><strong>Scope:</strong> This dataset captures detailed information about electric vehicle registrations in Washington State, including vehicle type, model year, manufacturer, and geographic distribution.</p>
+    </section>
+
+    <section class="interactive-table mt-20">
+        <h2>Explore the Dataset</h2>
+        <table id="ev-dataset" class="display">
+            <thead>
+               <tr>
+                   <th>VIN (1-10)</th>
+                   <th>County</th>
+                   <th>City</th>
+                   <th>Model Year</th>
+                   <th>Make</th>
+                   <th>Electric Range</th>
+                   <th>Electric Vehicle Type</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                   <td>5UXTA6C0XM</td>
+                   <td>Kitsap</td>
+                   <td>Seabeck</td>
+                   <td>2021</td>
+                   <td>BMW</td>
+                   <td>30</td>
+                   <td>PHEV</td>
+               </tr>
+               <tr>
+                   <td>5YJ3E1EB1J</td>
+                   <td>Kitsap</td>
+                   <td>Poulsbo</td>
+                   <td>2018</td>
+                   <td>Tesla</td>
+                   <td>215</td>
+                   <td>BEV</td>
+               </tr>
+               <tr>
+                   <td>WP0AD2A73G</td>
+                   <td>Snohomish</td>
+                   <td>Bothell</td>
+                   <td>2016</td>
+                   <td>Porsche</td>
+                   <td>15</td>
+                   <td>PHEV</td>
+               </tr>
+               <tr>
+                   <td>5YJ3E1EB5J</td>
+                   <td>Kitsap</td>
+                   <td>Bremerton</td>
+                   <td>2018</td>
+                   <td>Tesla</td>
+                   <td>215</td>
+                   <td>BEV</td>
+               </tr>
+               <tr>
+                   <td>1N4AZ1CP3K</td>
+                   <td>King</td>
+                   <td>Redmond</td>
+                   <td>2019</td>
+                   <td>Nissan</td>
+                   <td>150</td>
+                   <td>BEV</td>
+               </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="rotating-cards mt-20">
+        <h2>Insights from the Dataset</h2>
+        <div class="cards-container">
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/bev_vs_phev_chart.png') }}" alt="BEV vs PHEV Chart">
+                <p>Battery Electric Vehicles (BEVs) dominate over Plug-in Hybrid Electric Vehicles (PHEVs), highlighting a preference for fully electric models.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/vehicle_model_years_chart.png') }}" alt="Model Year Distribution Chart">
+
+                <p>Recent model years, especially from 2020 onward, represent the majority of EV registrations, showing a rise in new EV adoption.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/electric_range_chart.png') }}" alt="Electric Range Distribution Chart">
+
+                <p>The most common electric ranges are clustered around 0-50 miles (PHEVs) and 200-250 miles (BEVs), reflecting diverse capabilities.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/top_counties.png') }}" alt="Top Counties for EV Registrations">
+
+                <p>King County leads in EV registrations, followed by Snohomish and Pierce, likely due to urbanization and infrastructure availability.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/top_cities.png') }}" alt="Top Cities for EV Registrations">
+
+                <p>Seattle ranks highest in EV registrations, with cities like Bellevue and Redmond as notable hubs for EV users.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/top_manufacturers.png') }}" alt="Top Manufacturers Chart">
+
+                <p>Tesla dominates the EV market, with significant popularity for Model Y and Model 3, followed by Chevrolet Bolt and Nissan Leaf.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/cafv_distribution.png') }}" alt="CAFV Eligibility Distribution Char">
+
+                <p>A majority of vehicles (56.5%) have unknown CAFV eligibility, while 33.3% are eligible for the Clean Alternative Fuel Vehicle program.</p>
+            </div>
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/top_models.png') }}" alt="Low Battery Range Chart">
+
+                <p>Model Y leads the count followed by Model 3 and then comes the Nissan LEAF and later the Bolt EV make it's appearance </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup</p>
+</footer>
+
+<script>
+    $(document).ready(function () {
+        $('#ev-dataset').DataTable({
+            paging: true,
+            searching: true,
+            ordering: true,
+            info: true,
+            pageLength: 5,
+            lengthMenu: [5, 10, 15, 20]
+        });
+    });
+</script>
+
+</body>
+</html>

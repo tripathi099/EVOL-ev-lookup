@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map - EVOL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interactive_map.css') }}">
+    {% if google_maps_api_key %}
+    <!-- Google Maps JavaScript API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}"></script>
+    {% endif %}
+</head>
+<body>
+<header class="main-header">
+    <h1>EVOL - Electric Vehicle Online Lookup</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+</nav>
+
+<!-- Filter Section -->
+<section class="filters">
+    <button id="btn-ev-cars">EV Cars</button>
+    <button id="btn-longest-range">Longest Range EVs</button>
+    <button id="btn-clean-energy">Clean Energy Eligible EVs</button>
+    <button id="btn-bev">Battery Electric Vehicles (BEVs)</button>
+    <button id="btn-phev">Plug-In Hybrid Electric Vehicles (PHEVs)</button>
+</section>
+
+<!-- Main Section -->
+<main class="interactive-map-container">
+    <h2>Electric Vehicle Registrations in Washington State</h2>
+    <p>Explore EV registrations, manufacturers, and types across Washington State. Use the buttons above to display data on the map.</p>
+    {% if not google_maps_api_key %}
+    <p><strong>Map unavailable:</strong> <code>GOOGLE_MAPS_API_KEY</code> is not set on the server.</p>
+    {% endif %}
+    <div id="map" style="width: 100%; height: 600px;"></div>
+</main>
+
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup</p>
+</footer>
+
+{% if google_maps_api_key %}
+<!-- Interactive Map JavaScript -->
+<script src="{{ url_for('static', filename='js/interactive_map.js') }}"></script>
+{% endif %}
+</body>
+</html>

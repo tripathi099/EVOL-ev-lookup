@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/documentation.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="main-header">
+    <h1>Documentation</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}" title="Home">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}" title="Dataset Overview">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}" title="Interactive Map">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}" title="Search Engine">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}" title="Predict Electric Range">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}" title="Documentation">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}" title="Contact">Contact</a>
+</nav>
+
+<!-- Main Section -->
+<main class="container">
+    <!-- Overview Section -->
+    <section>
+        <h2>Overview</h2>
+        <p>
+            This project is dedicated to analyzing and visualizing electric vehicle (EV) registrations in Washington State.
+            It provides actionable insights into EV trends, geographic distributions, and manufacturer performance using data-driven tools.
+        </p>
+        <p>
+            Designed for researchers, policymakers, environmental advocates, and EV enthusiasts, this platform demonstrates how data can drive
+            informed decisions in infrastructure planning, environmental policy, and consumer behavior.
+        </p>
+    </section>
+
+    <!-- Dataset Information -->
+    <section>
+        <h2>Dataset Information</h2>
+        <p>The dataset includes the following key columns:</p>
+        <ul>
+            <li><strong>VIN:</strong> A unique identifier for every registered EV.</li>
+            <li><strong>County and City:</strong> The geographic location of the registered vehicles.</li>
+            <li><strong>State and Postal Code:</strong> Additional location identifiers.</li>
+            <li><strong>Model Year:</strong> The manufacturing year of the vehicle model.</li>
+            <li><strong>Make and Model:</strong> The manufacturer and specific model of the EV.</li>
+            <li><strong>Electric Vehicle Type:</strong> Indicates if the vehicle is a Battery Electric Vehicle (BEV) or Plug-in Hybrid Electric Vehicle (PHEV).</li>
+            <li><strong>Clean Alternative Fuel Vehicle (CAFV) Program Eligibility:</strong> Indicates if the vehicle qualifies for clean energy incentives.</li>
+            <li><strong>Electric Range:</strong> The estimated maximum range of the vehicle on a single charge.</li>
+            <li><strong>Vehicle Location:</strong> Geospatial data for mapping purposes.</li>
+            <li><strong>Electric Utility:</strong> The utility provider associated with the location of registration.</li>
+        </ul>
+        <p>Sample of the dataset:</p>
+        <table>
+            <caption>Sample Electric Vehicle Dataset</caption>
+            <thead>
+                <tr>
+                    <th>VIN</th>
+                    <th>County</th>
+                    <th>City</th>
+                    <th>Model Year</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>EV Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1N4AZ0CP8D</td>
+                    <td>King</td>
+                    <td>Shoreline</td>
+                    <td>2013</td>
+                    <td>Nissan</td>
+                    <td>Leaf</td>
+                    <td>BEV</td>
+                </tr>
+                <tr>
+                    <td>5YJSA1E45K</td>
+                    <td>King</td>
+                    <td>Seattle</td>
+                    <td>2019</td>
+                    <td>Tesla</td>
+                    <td>Model S</td>
+                    <td>BEV</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Technical Summary -->
+    <section>
+        <h2>Technical Summary</h2>
+        <ul>
+            <li><strong>Backend:</strong> Flask (Python) for server-side logic and Pandas for data manipulation.</li>
+            <li><strong>Frontend:</strong> HTML, CSS, JavaScript, and Bootstrap for responsive design.</li>
+            <li><strong>APIs:</strong> Google Maps API for geospatial visualization and Gemini API for AI-powered search capabilities.</li>
+            <li><strong>Features:</strong> Interactive data filtering, predictive modeling, and AI-enhanced search engine.</li>
+        </ul>
+    </section>
+
+    <!-- Usage Instructions -->
+    <section>
+        <h2>Usage Instructions</h2>
+        <ul>
+            <li><strong>Interactive Map:</strong> Filter EV data by type, range, or location using dynamic controls.</li>
+            <li><strong>Search Engine:</strong> Ask queries like "Top EV manufacturers" or "Most popular cities for EV registrations."</li>
+            <li><strong>Prediction Tool:</strong> Predict electric range for a selected county/city, vehicle type, and model year.</li>
+        </ul>
+    </section>
+
+    <!-- Future Enhancements -->
+    <section>
+        <h2>Future Enhancements</h2>
+        <ul>
+            <li>Real-time data integration with external APIs for up-to-date insights.</li>
+            <li>Advanced machine learning models for more accurate predictions.</li>
+            <li>Enhanced AI capabilities, such as natural language explanations of insights.</li>
+        </ul>
+    </section>
+
+    <!-- Acknowledgments -->
+    <section>
+        <h2>Acknowledgments</h2>
+        <ul>
+            <li>Google Maps API</li>
+            <li>Flask and Pandas libraries</li>
+            <li>Washington State EV Registration Data</li>
+            <li>Gemini AI</li>
+        </ul>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup | Created by Shivendra Tripathi</p>
+</footer>
+
+</body>
+</html>

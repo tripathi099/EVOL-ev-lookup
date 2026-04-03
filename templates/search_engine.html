@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVOL - Search Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/search-engine.css') }}">
+</head>
+<body>
+<header>
+    <h1>EVOL - Electric Vehicle Online Lookup</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+</nav>
+
+<!-- Main Section -->
+<main class="search-engine-container">
+    <section class="hero-section">
+        <h1 class="logo">EVOL</h1>
+        <p class="tagline">Electric Vehicle Online Lookup</p>
+    </section>
+
+    <section class="search-box-container">
+        <form id="search-form">
+            <input type="text" id="query-input" placeholder="Ask a question about EVs..." required>
+            <button id="search-button" type="button">Search</button>
+        </form>
+        <div id="loading-indicator" style="display: none;">Loading...</div>
+    </section>
+
+    <section id="results-section" class="hidden">
+        <div id="results-container"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup</p>
+</footer>
+
+<!-- Custom Carousel Script -->
+<script src="{{ url_for('static', filename='js/search-engine.js') }}"></script>
+</body>
+
+</html>

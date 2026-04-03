@@ -1,0 +1,31 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+ENV/
+
+# Env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# Editors/IDEs
+.idea/
+.vscode/
+
+# Vercel
+.vercel/
+
+# OS / logs
+*.log

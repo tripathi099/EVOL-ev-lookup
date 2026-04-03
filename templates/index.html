@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Data Analysis - Homepage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">  <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">  <!-- Homepage-specific CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+</head>
+<body>
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="hero-text">
+        <h1>Electric Vehicle Data Analysis</h1>
+        <p>Explore insights into Washington State’s EV registrations, trends, and data-driven stories.</p>
+    </div>
+</section>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('dataset_overview') }}" class="{% if request.endpoint == 'dataset_overview' %}active{% endif %}">Dataset Overview</a>
+    <a href="{{ url_for('interactive_map') }}" class="{% if request.endpoint == 'interactive_map' %}active{% endif %}">Interactive Map</a>
+    <a href="{{ url_for('search_engine') }}" class="{% if request.endpoint == 'search_engine' %}active{% endif %}">Search Engine</a>
+    <a href="{{ url_for('predict') }}" class="{% if request.endpoint == 'predict' %}active{% endif %}">Predict Electric Range</a>
+    <a href="{{ url_for('documentation') }}" class="{% if request.endpoint == 'documentation' %}active{% endif %}">Documentation</a>
+    <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+</nav>
+
+
+<!-- Main Section -->
+<main class="container">
+
+    <!-- Welcome, Section -->
+    <section class="text-center mt-20">
+        <h2>Welcome to the Electric Vehicle Data Analysis Project</h2>
+        <p>Explore comprehensive insights into electric vehicle (EV) registrations across Washington State. This platform offers interactive data visualizations, geographical distribution insights, and manufacturer trends to help you better understand the state’s EV landscape.</p>
+    </section>
+
+    <section class="mt-20" data-aos="fade-up">
+        <h2><i class="fas fa-lightbulb"></i> Motivation Behind the Project</h2>
+        <p>The rising popularity of electric vehicles reflects a shift towards cleaner transportation. This project was inspired by the need to understand where and how EV adoption is progressing. By analyzing EV data, we aim to provide insights that can support decision-making in environmental planning, infrastructure development, and policy creation.</p>
+    </section>
+
+    <!-- Project Overview Section -->
+    <section class="mt-20" data-aos="fade-up">
+        <h2><i class="fas fa-info-circle"></i> About This Project</h2>
+        <p>This project is dedicated to analyzing EV data to uncover insights into EV trends, geographic distribution, and manufacturer performance. We’ve designed interactive pages to guide you through this data, making it accessible and informative for everyone, whether you're a researcher, policymaker, or EV enthusiast.</p>
+    </section>
+
+    <!-- Project Highlights Rotating Cards -->
+    <section class="mt-20" data-aos="fade-up">
+        <h2>Project Highlights</h2>
+        <div class="carousel">
+            <div class="carousel-item">Over 200,000 EVs registered in Washington State</div>
+            <div class="carousel-item">Top Manufacturer: Tesla, with over 40% market share</div>
+            <div class="carousel-item">Most EV registrations: King County</div>
+        </div>
+    </section>
+
+    <!-- Potential Implications Section -->
+    <section class="mt-20" data-aos="fade-up">
+        <h2><i class="fas fa-globe"></i> Potential Implications</h2>
+        <p>This project provides valuable insights into the state of electric vehicle adoption, which can inform environmental policies, infrastructure planning, and market trends. These findings can help policymakers, researchers, and manufacturers understand where EV adoption is strongest and where further efforts are needed to support EV growth and sustainability.</p>
+    </section>
+
+    <!-- Technical Summary Section -->
+    <section class="mt-20" data-aos="fade-up">
+        <h2><i class="fas fa-cog"></i> Technical Summary</h2>
+        <p>This project leverages advanced data analysis tools and techniques, including Python, Seaborn, and GIS mapping, to provide in-depth insights into EV trends. Data cleaning, exploratory data analysis, and visualization methods were applied to uncover patterns in EV adoption across various regions and manufacturers.</p>
+    </section>
+
+    <!-- Explore Our Interactive Pages Section -->
+    <section class="mt-20">
+    <h2>Explore Our Interactive Pages</h2>
+        <div class="button-list">
+            <a href="{{ url_for('dataset_overview') }}" class="btn">Dataset Overview & Insights</a>
+            <p>Browse the dataset and review initial analyses, including key insights derived from exploratory data analysis.</p>
+
+            <a href="{{ url_for('interactive_map') }}" class="btn">Interactive Map</a>
+            <p>Explore an interactive map of EV registrations across Washington State, allowing you to visualize data by location.</p>
+
+            <a href="{{ url_for('search_engine') }}" class="btn">Prompt-Based Search</a>
+            <p>Use our search interface to query the data with natural language prompts, similar to a search engine experience.</p>
+
+            <a href="{{ url_for('documentation') }}" class="btn">Documentation</a>
+            <p>Access detailed documentation on the dataset, methods, and tools used in this project.</p>
+
+            <a href="{{ url_for('contact') }}" class="btn">Contact/Feedback</a>
+            <p>Have questions or feedback? Reach out to us through our contact page.</p>
+        </div>
+    </section>
+
+
+</main>
+
+<footer>
+    <p>&copy; 2024 EVOL - Electric Vehicle Online Lookup</p>
+</footer>
+
+<!-- AOS Animation Script -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+<!-- Custom Carousel Script -->
+<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>
+</body>
+
+</html>
