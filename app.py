@@ -107,7 +107,7 @@ def get_gemini_model():
     try:
         genai.configure(api_key=api_key)
         _gemini_model = genai.GenerativeModel(
-            model_name="gemini-1.5-flash",
+            model_name="gemini-2.5-flash",
             generation_config={
                 "temperature": 1,
                 "top_p": 0.95,
